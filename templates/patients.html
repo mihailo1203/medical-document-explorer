@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h1>Patientenfälle</h1>
+    <form id="patientForm">
+        <input type="hidden" id="patientId">
+        <div class="grid">
+            <label>Vorname<input id="vorname" required></label>
+            <label>Nachname<input id="nachname" required></label>
+            <label>Geburtsdatum<input id="geburtsdatum" type="date"></label>
+            <label>Diagnose<input id="diagnose"></label>
+        </div>
+        <label>Notiz<textarea id="notiz"></textarea></label>
+        <button type="submit">Speichern</button>
+        <button type="button" class="secondary" onclick="resetPatientForm()">Neu</button>
+    </form>
+</div>
+<div class="card">
+    <table class="table">
+        <thead><tr><th>Name</th><th>Geburtsdatum</th><th>Diagnose</th><th>Dokumente</th><th>Aktionen</th></tr></thead>
+        <tbody id="patientTable"></tbody>
+    </table>
+</div>
+<script src="{{ url_for('static', filename='js/patients.js') }}"></script>
+{% endblock %}

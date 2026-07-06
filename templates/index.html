@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>Dokumenten-Explorer für medizinische Befunde</h1>
+    <p class="muted">Webanwendung für unser Projekt im Modul Web-Entwicklung</p>
+    <a class="btn" href="/patients">Patienten verwalten</a>
+    <a class="btn" href="/documents">Dokumente verwalten</a>
+</section>
+<section class="grid">
+    <div class="card"><h3>Patientenfälle</h3><p>Patientenfälle anlegen, bearbeiten und löschen.</p></div>
+    <div class="card"><h3>Dokumente</h3><p>Befunde hochladen und einem Patientenfall zuordnen.</p></div>
+    <div class="card"><h3>Suche</h3><p>Suche nach Titel, Inhalt, Kategorie und Patient.</p></div>
+</section>
+{% endblock %}

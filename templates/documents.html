@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h1>Dokumente</h1>
+    <form id="documentForm" enctype="multipart/form-data">
+        <input type="hidden" id="documentId">
+        <div class="grid">
+            <label>Titel<input id="titel" required></label>
+            <label>Kategorie
+                <select id="kategorie" required>
+                    <option value="Laborbefund">Laborbefund</option>
+                    <option value="Arztbrief">Arztbrief</option>
+                    <option value="Röntgenbefund">Röntgenbefund</option>
+                    <option value="Sonstiges">Sonstiges</option>
+                </select>
+            </label>
+            <label>Patientenfall<select id="patient_id" required></select></label>
+            <label>Datei<input id="file" type="file" accept=".pdf,.txt,.png,.jpg,.jpeg"></label>
+        </div>
+        <label>Inhalt / Beschreibung<textarea id="inhalt" placeholder="Kurzbeschreibung oder kopierter Befundtext"></textarea></label>
+        <button type="submit">Speichern</button>
+        <button type="button" class="secondary" onclick="resetDocumentForm()">Neu</button>
+    </form>
+</div>
+<div class="card">
+    <div class="grid">
+        <input id="search" placeholder="Suche nach Titel, Inhalt, Kategorie oder Patient" oninput="loadDocuments()">
+        <select id="filterCategory" onchange="loadDocuments()">
+            <option value="">Alle Kategorien</option>
+            <option value="Laborbefund">Laborbefund</option>
+            <option value="Arztbrief">Arztbrief</option>
+            <option value="Röntgenbefund">Röntgenbefund</option>
+            <option value="Sonstiges">Sonstiges</option>
+        </select>
+    </div>
+    <table class="table">
+        <thead><tr><th>Titel</th><th>Kategorie</th><th>Patient</th><th>Datei</th><th>Aktionen</th></tr></thead>
+        <tbody id="documentTable"></tbody>
+    </table>
+</div>
+<script src="{{ url_for('static', filename='js/documents.js') }}"></script>
+{% endblock %}
